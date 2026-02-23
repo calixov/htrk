@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Solo Leveling System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="system-container">
+        <h1 class="system-title">SYSTEM</h1>
+        
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="switchTab('statusView', this)">STATUS</button>
+            <button class="nav-btn" onclick="switchTab('addView', this)">ADD QUEST</button>
+            <button class="nav-btn" onclick="switchTab('historyView', this)">HISTORY</button>
+        </div>
+
+        <div id="statusView" class="view-section">
+            <div id="tableContainer">
+                <table id="statsTable">
+                    <thead>
+                        <tr>
+                            <th>QUEST NAME</th>
+                            <th>SAT</th><th>SUN</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th>
+                            <th>ACTION</th> </tr>
+                    </thead>
+                    <tbody id="taskBody"></tbody>
+                    <tfoot>
+                        <tr id="dailyPercentagesRow">
+                            <td style="text-align: right; color: #00ffcc;">DAILY RATE:</td>
+                            </tr>
+                    </tfoot>
+                </table>
+            </div>
+            
+            <button class="end-week-btn" onclick="archiveWeek()">COMPLETE CYCLE (END WEEK)</button>
+
+            <div class="chart-section" style="margin-top: 20px; text-align: center; border: 1px solid #00d4ff44; padding: 15px; background: rgba(0,212,255,0.05);">
+                <div id="todayProgressStats" style="font-size: 1.5em; text-shadow: 0 0 10px #00d4ff;">SYSTEM CALCULATING...</div>
+                <div id="compareStats" style="margin-top: 10px; font-size: 1.1em;"></div>
+            </div>
+        </div>
+
+        <div id="addView" class="view-section hidden">
+            <div style="display: flex; flex-direction: column; gap: 20px; max-width: 500px; margin: 40px auto;">
+                <h2 style="text-align: center; text-shadow: 0 0 10px #00d4ff;">ASSIGN NEW QUEST</h2>
+                
+                <input type="text" id="questInput" placeholder="Enter quest details...">
+                
+                <select id="questDaySelect" style="background: rgba(0, 0, 0, 0.5); border: 2px solid #00d4ff; color: #fff; padding: 12px; font-size: 1em; outline: none;">
+                    <option value="all">ALL WEEK (REGULAR QUEST)</option>
+                    <option value="0">SATURDAY ONLY</option>
+                    <option value="1">SUNDAY ONLY</option>
+                    <option value="2">MONDAY ONLY</option>
+                    <option value="3">TUESDAY ONLY</option>
+                    <option value="4">WEDNESDAY ONLY</option>
+                    <option value="5">THURSDAY ONLY</option>
+                    <option value="6">FRIDAY ONLY</option>
+                </select>
+
+                <label style="color: #ffaa00; font-weight: bold; text-shadow: 0 0 5px #ffaa00; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="bonusQuestCheck" style="width: 20px; height: 20px; accent-color: #ffaa00;">
+                    MARK AS HIDDEN QUEST (BONUS % OVER 100%)
+                </label>
+
+                <button onclick="addNewQuest()">ACCEPT QUEST</button>
+            </div>
+        </div>
+
+        <div id="historyView" class="view-section hidden">
+            <h2 style="text-align: center; text-shadow: 0 0 10px #00d4ff; margin-bottom: 30px;">PAST RECORDS</h2>
+            <div id="historyContainer"></div>
+        </div>
+
+        <div id="editModal" class="hidden">
+            <div class="modal-content">
+                <h2 style="text-align: center; color: #00d4ff; text-shadow: 0 0 10px #00d4ff; margin-top: 0;">EDIT QUEST</h2>
+                
+                <input type="hidden" id="editQuestId">
+                <input type="text" id="editQuestInput" placeholder="Quest name..." style="background: rgba(0, 0, 0, 0.5); border: 1px solid #00d4ff; color: #fff; padding: 10px;">
+                
+                <select id="editQuestDaySelect" style="background: rgba(0, 0, 0, 0.5); border: 1px solid #00d4ff; color: #fff; padding: 10px;">
+                    <option value="all">ALL WEEK (REGULAR)</option>
+                    <option value="0">SATURDAY ONLY</option>
+                    <option value="1">SUNDAY ONLY</option>
+                    <option value="2">MONDAY ONLY</option>
+                    <option value="3">TUESDAY ONLY</option>
+                    <option value="4">WEDNESDAY ONLY</option>
+                    <option value="5">THURSDAY ONLY</option>
+                    <option value="6">FRIDAY ONLY</option>
+                </select>
+
+                <label style="color: #ffaa00; font-size: 0.9em; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="editBonusQuestCheck" style="accent-color: #ffaa00;">
+                    HIDDEN QUEST (BONUS)
+                </label>
+
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button onclick="saveEditedQuest()" style="flex: 1;">SAVE</button>
+                    <button onclick="closeEditModal()" style="flex: 1; background: transparent; border: 1px solid #ff0055; color: #ff0055;">CANCEL</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div style="margin-top: 50px; padding-top: 20px; border-top: 1px dashed #00d4ff44; text-align: center;">
+            <p style="color: #00d4ff88; font-size: 0.8em; margin-bottom: 10px;">SYSTEM DATA MANAGEMENT</p>
+            <div style="display: flex; justify-content: center; gap: 15px;">
+                <button onclick="exportData()" style="font-size: 0.8em; padding: 8px 15px; background: transparent; border: 1px solid #00ffcc; color: #00ffcc;">
+                    [⇩] EXPORT DATA
+                </button>
+                <button onclick="document.getElementById('importFile').click()" style="font-size: 0.8em; padding: 8px 15px; background: transparent; border: 1px solid #ffaa00; color: #ffaa00;">
+                    [⇧] IMPORT DATA
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+            </div>
+        </div>
+    <script src="script.js"></script>
+</body>
+</html>

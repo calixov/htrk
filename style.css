@@ -1,0 +1,311 @@
+/* =========================================
+   SOLO LEVELING SYSTEM - MASTER STYLESHEET
+   ========================================= */
+
+/* --- تنظیمات پایه و ظاهر کلی (Body) --- */
+body {
+    background-color: #05070a; /* تاریکی مطلق سیستم */
+    color: #00d4ff;
+    font-family: 'Orbitron', 'Segoe UI', Tahoma, sans-serif; /* فونت دیجیتالی/فضایی */
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 20px;
+}
+
+/* --- کانتینر اصلی سیستم (System Window) --- */
+.system-container {
+    max-width: 950px;
+    margin: 20px auto;
+    border: 4px solid #00d4ff;
+    padding: 30px;
+    box-shadow: 0 0 25px #00d4ff44, inset 0 0 15px #00d4ff22;
+    background: rgba(0, 212, 255, 0.02);
+    position: relative;
+}
+
+.system-title {
+    text-align: center;
+    font-size: 2.5em;
+    text-shadow: 0 0 20px #00d4ff;
+    border-bottom: 3px solid #00d4ff;
+    padding-bottom: 15px;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* --- منوی تب‌ها (Navigation) --- */
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #00d4ff44;
+    padding-bottom: 15px;
+}
+
+.nav-btn {
+    background: transparent;
+    color: #00d4ff;
+    border: 2px solid #00d4ff;
+    box-shadow: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    font-family: inherit;
+    letter-spacing: 1px;
+}
+
+.nav-btn:hover {
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.nav-btn.active {
+    background: #00d4ff;
+    color: #05070a;
+    box-shadow: 0 0 15px #00d4ff;
+}
+
+/* --- کلاس‌های کاربردی برای جابجایی تب‌ها --- */
+.hidden {
+    display: none !important;
+}
+
+.view-section {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- جدول اصلی (Status Table) --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    border: 3px solid #00d4ff;
+}
+
+th, td {
+    border: 2px solid #00d4ff66;
+    padding: 15px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+th {
+    background: rgba(0, 212, 255, 0.1);
+    font-size: 0.9em;
+}
+
+/* --- خانه‌های روزانه (Grid Cells) --- */
+.day-cell {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid #00d4ff22;
+}
+
+/* تسک عادی انجام شده (آبی نیونی) */
+.day-cell.completed {
+    background-color: #00d4ff;
+    box-shadow: 0 0 20px #00d4ff, 0 0 40px #00d4ff66;
+    border: none;
+}
+
+/* تسک‌های غیرفعال برای روزهای خاص (قفل شده) */
+.day-cell.disabled {
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 212, 255, 0.05),
+        rgba(0, 212, 255, 0.05) 5px,
+        rgba(0, 0, 0, 0) 5px,
+        rgba(0, 0, 0, 0) 10px
+    );
+    border: 1px solid #333;
+    cursor: not-allowed;
+    opacity: 0.3;
+}
+
+/* --- تسک‌های پاداش و ویژه (Hidden/Bonus Quests) --- */
+.quest-name.bonus {
+    color: #ffaa00;
+    text-shadow: 0 0 5px #ffaa0022;
+}
+
+/* تسک ویژه انجام شده (طلایی نیونی) */
+.day-cell.bonus-completed {
+    background-color: #ffaa00;
+    box-shadow: 0 0 20px #ffaa00, 0 0 40px #ffaa0066;
+    border: none;
+}
+
+/* افکت درصد بالای 100 (Limit Break) */
+.limit-break {
+    color: #ffaa00 !important;
+    text-shadow: 0 0 15px #ffaa00 !important;
+    font-weight: bold;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- فرم‌ها و دکمه‌های عمومی --- */
+input[type="text"], select {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #00d4ff;
+    color: #fff;
+    padding: 12px;
+    font-size: 1em;
+    outline: none;
+    font-family: inherit;
+}
+
+input::placeholder { color: #00d4ff66; }
+
+button {
+    background: #00d4ff;
+    color: #000;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    font-family: inherit;
+    text-transform: uppercase;
+}
+
+button:hover {
+    box-shadow: 0 0 15px #00d4ff;
+    transform: scale(1.02);
+}
+
+/* --- دکمه پایان چرخه (End Week Button) --- */
+.end-week-btn {
+    background: transparent;
+    color: #ff0055;
+    border: 2px solid #ff0055;
+    margin-top: 30px;
+    width: 100%;
+    text-shadow: 0 0 5px #ff0055;
+    box-shadow: inset 0 0 15px #ff005522;
+    letter-spacing: 2px;
+}
+
+.end-week-btn:hover {
+    background: #ff0055;
+    color: white;
+    box-shadow: 0 0 25px #ff0055;
+    transform: scale(1.02);
+}
+
+/* --- آمارهای روزانه (Daily Stats & Footer) --- */
+tfoot td {
+    font-weight: bold;
+    color: #00d4ff;
+    padding-top: 15px;
+    border-top: 2px solid #00d4ff !important;
+}
+
+.stat-up { color: #00ffcc; text-shadow: 0 0 10px #00ffcc; }
+.stat-down { color: #ff0055; text-shadow: 0 0 10px #ff0055; }
+.stat-same { color: #aaaaaa; }
+
+/* --- استایل تاریخچه (History Records) --- */
+.history-record {
+    border: 2px solid #00d4ff66;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: rgba(0, 212, 255, 0.03);
+    border-radius: 5px;
+}
+
+.history-date {
+    color: #00d4ff;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #00d4ff44;
+    padding-bottom: 10px;
+    text-shadow: 0 0 5px #00d4ff;
+    font-weight: bold;
+}
+
+/* --- دکمه‌های ویرایش و حذف در جدول (Action Buttons) --- */
+th:last-child, td:last-child {
+    min-width: 130px; /* تنظیم عرض ستون آخر */
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid #00d4ff;
+    color: #00d4ff;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+    font-weight: bold;
+    margin: 0 2px;
+}
+
+.action-btn.edit-btn:hover {
+    background: #00d4ff;
+    color: #05070a;
+    box-shadow: 0 0 10px #00d4ff;
+}
+
+.action-btn.delete-btn {
+    border-color: #ff0055;
+    color: #ff0055;
+}
+
+.action-btn.delete-btn:hover {
+    background: #ff0055;
+    color: #fff;
+    box-shadow: 0 0 10px #ff0055;
+}
+
+/* --- پنجره پاپ‌آپ ویرایش (Edit Modal) --- */
+#editModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 7, 10, 0.85); /* پرده شیشه‌ای تاریک */
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeInModal 0.3s ease-in-out;
+}
+
+#editModal.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: #05070a;
+    border: 2px solid #00d4ff;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 30px #00d4ff66, inset 0 0 15px #00d4ff22;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
